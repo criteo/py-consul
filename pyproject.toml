@@ -1,6 +1,57 @@
 [build-system]
-requires = ["setuptools>=64", "setuptools-scm>=8"]
+requires = ["setuptools>=77", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "py-consul"
+description = "Python client for Consul (http://www.consul.io/)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Criteo", email = "github@criteo.com" }]
+requires-python = ">=3.10"
+dynamic = ["version"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = ["requests>=2.0"]
+
+[project.optional-dependencies]
+asyncio = ["aiohttp"]
+
+[project.urls]
+Homepage = "https://github.com/criteo/py-consul"
+Changelog = "https://github.com/criteo/py-consul/releases"
+
+[dependency-groups]
+dev = [
+    "aiohttp",
+    "docker",
+    "mypy",
+    "pre-commit",
+    "pylint",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-rerunfailures",
+    "pytest-xdist",
+    "ruff",
+    "types-docker",
+]
+docs = [
+    "furo",
+    "myst-parser",
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["consul*"]
 
 [tool.setuptools_scm]
 
@@ -12,7 +63,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.report]
 skip_empty = true
-omit = ["*test*", "setup.py", "docs/*", "*/__init__.py"]
+omit = ["*test*", "docs/*", "*/__init__.py"]
 exclude_also = [
     #  TYPE_CHECKING is always False in runtime
     # https://docs.python.org/3/library/typing.html#typing.TYPE_CHECKING

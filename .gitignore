@@ -53,3 +53,6 @@ pip-log.txt
 *.iml
 .idea/
 logs/
+
+# uv
+.venv
