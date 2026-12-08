@@ -63,7 +63,7 @@ def start_consul_container(version: str, acl_master_token: str | None = None):
             "acl": {"enabled": True, "tokens": {"initial_management": acl_master_token}},
         }
         merged_config = {**base_config, **acl_config}
-        docker_config["environment"]["CONSUL_LOCAL_CONFIG"] = json.dumps(merged_config)  # type: ignore
+        docker_config["environment"]["CONSUL_LOCAL_CONFIG"] = json.dumps(merged_config)
 
     def start_consul_container_with_retry(  # pylint: disable=inconsistent-return-statements
         client: DockerClient,

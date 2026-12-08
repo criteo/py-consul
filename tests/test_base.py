@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
+import consul.base
 import consul.check
 
 if TYPE_CHECKING:

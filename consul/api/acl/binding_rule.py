@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import json
+import typing
 from typing import Any, Literal, TypedDict
 
 from consul.callback import CB
+
+if typing.TYPE_CHECKING:
+    import builtins
 
 BindType = Literal["service", "node", "role", "templated-policy"]
 
@@ -24,7 +28,7 @@ class BindingRule:
     def __init__(self, agent) -> None:
         self.agent = agent
 
-    def list(self, auth_method: str | None = None, token: str | None = None) -> list[AclBindingRule]:
+    def list(self, auth_method: str | None = None, token: str | None = None) -> builtins.list[AclBindingRule]:
         """
         Lists all the ACL binding rules. Requires a token with acl:read capability.
         :param auth_method: Optional auth method name to filter the results by.

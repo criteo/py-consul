@@ -25,8 +25,9 @@ repos:
         language: system
         types: [python]
 
-      - id: mypy
-        name: mypy
+      - id: ty
+        name: ty
         language: system
-        entry: mypy --show-traceback --no-sqlite-cache
+        entry: ty check
+        pass_filenames: false
         types: [python]

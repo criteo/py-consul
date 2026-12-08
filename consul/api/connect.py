@@ -93,7 +93,7 @@ class Connect:
             source_type: str = "consul",
             description: str = "",
             meta: dict[str, str] | None = None,
-            permissions: list[dict[str, Any]] | None = None,
+            permissions: builtins.list[dict[str, Any]] | None = None,
             dc: str | None = None,
         ) -> bool:
             """
