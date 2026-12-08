@@ -1,4 +1,5 @@
 import ssl
+from typing import Any
 
 import aiohttp
 
@@ -13,7 +14,7 @@ class HTTPClient(base.HTTPClient):
     def __init__(self, *args, loop=None, connections_limit=None, connections_timeout=None, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         self.loop = loop
-        connector_kwargs = {}
+        connector_kwargs: dict[str, Any] = {}
         if connections_limit:
             connector_kwargs["limit"] = connections_limit
         if self.verify:
@@ -27,11 +28,11 @@ class HTTPClient(base.HTTPClient):
                 ssl_context.load_verify_locations(self.verify)
             connector_kwargs["ssl_context"] = ssl_context
         connector = aiohttp.TCPConnector(loop=self.loop, verify_ssl=bool(self.verify), **connector_kwargs)
-        session_kwargs = {}
+        session_kwargs: dict[str, Any] = {}
         if connections_timeout:
             timeout = aiohttp.ClientTimeout(total=connections_timeout)
             session_kwargs["timeout"] = timeout
-        self._session = aiohttp.ClientSession(connector=connector, **session_kwargs)  # type: ignore
+        self._session = aiohttp.ClientSession(connector=connector, **session_kwargs)
 
     async def _request(
         self,
@@ -43,11 +44,11 @@ class HTTPClient(base.HTTPClient):
         connections_timeout=None,
         raw: bool = False,
     ):
-        session_kwargs = {}
+        session_kwargs: dict[str, Any] = {}
         if connections_timeout:
             timeout = aiohttp.ClientTimeout(total=connections_timeout)
             session_kwargs["timeout"] = timeout
-        resp = await self._session.request(method, uri, headers=headers, data=data, **session_kwargs)  # type: ignore
+        resp = await self._session.request(method, uri, headers=headers, data=data, **session_kwargs)
         # raw=True keeps the response as bytes (e.g. the gzip archive returned by
         # GET /v1/snapshot) instead of decoding it as UTF-8 text, which would corrupt it.
         body = await resp.read() if raw else await resp.text(encoding="utf-8")

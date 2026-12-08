@@ -1,6 +1,6 @@
 import pytest
 
-import consul
+import consul.base
 from consul.base import Response
 from consul.callback import CB
 from consul.exceptions import ACLDisabled, ACLPermissionDenied, BadRequest, ClientError, NotFound

@@ -1,9 +1,13 @@
 from __future__ import annotations
 
 import json
+import typing
 from typing import Any, TypedDict
 
 from consul.callback import CB
+
+if typing.TYPE_CHECKING:
+    import builtins
 
 
 class AclAuthMethod(TypedDict, total=False):
@@ -23,7 +27,7 @@ class AuthMethod:
     def __init__(self, agent) -> None:
         self.agent = agent
 
-    def list(self, token: str | None = None) -> list[AclAuthMethod]:
+    def list(self, token: str | None = None) -> builtins.list[AclAuthMethod]:
         """
         Lists all the ACL auth methods. Note the response omits each method's *config*;
         use :meth:`read` for the full definition. Requires a token with acl:read capability.
