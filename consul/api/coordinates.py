@@ -29,7 +29,7 @@ class Coordinate:
         specified. the wait time by default is 5 minutes.
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
         """
         params = []
@@ -59,7 +59,7 @@ class Coordinate:
         specified. the wait time by default is 5 minutes.
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
         """
         params = []

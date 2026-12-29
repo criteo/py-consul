@@ -75,7 +75,7 @@ class Health:
         Calling with *tag* will filter the results by tag, multiple tags
         using list possible.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *near* is a node name to sort the resulting list in ascending
@@ -141,7 +141,7 @@ class Health:
         Calling with *tag* will filter the results by tag, multiple tags
         using list possible.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *near* is a node name to sort the resulting list in ascending
@@ -197,7 +197,7 @@ class Health:
         a given index. this parameter is only applied if *index* is also
         specified. the wait time by default is 5 minutes.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *near* is a node name to sort the resulting list in ascending
@@ -256,7 +256,7 @@ class Health:
         a given index. this parameter is only applied if *index* is also
         specified. the wait time by default is 5 minutes.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *near* is a node name to sort the resulting list in ascending
@@ -310,7 +310,7 @@ class Health:
         a given index. this parameter is only applied if *index* is also
         specified. the wait time by default is 5 minutes.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *token* is an optional `ACL token`_ to apply to this request.

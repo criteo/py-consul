@@ -86,7 +86,7 @@ class Query:
         requires a management token for a certain query name.*token* will
         override this client's default token.
 
-        *service* is mandatory for new query. represent service name to
+        *service* is mandatory for new query. represents service name to
         query.
 
         *name* is an optional name for this query.
@@ -172,9 +172,9 @@ class Query:
 
     def delete(self, query_id, token: str | None = None, dc=None):
         """
-        This endpoint will delete certain query
+        This endpoint will delete a certain query
 
-        *query_id* the query id delete
+        *query_id* the query id to delete
 
         *token* is an optional `ACL token`_ to apply to this request.
 
@@ -189,7 +189,7 @@ class Query:
 
     def execute(self, query, token: str | None = None, dc=None, near=None, limit: int | None = None):
         """
-        This endpoint will execute certain query
+        This endpoint will execute a certain query
 
         *query* name or query id to execute
 

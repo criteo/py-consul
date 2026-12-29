@@ -150,7 +150,7 @@ class Consul:
             "default",
             "consistent",
             "stale",
-        ), "consistency must be either default, consistent or state"
+        ), "consistency must be either default, consistent or stale"
         self.consistency = consistency
 
         self.event = Event(self)
