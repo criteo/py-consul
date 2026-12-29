@@ -359,8 +359,8 @@ class Agent:
             Using this parameter allows to idempotently register a service and its
             checks without having to manually deregister checks.
 
-            *enable_tag_override* is an optional bool that enable you
-            to modify a service tags from servers(consul agent role server)
+            *enable_tag_override* is an optional bool that enables you
+            to modify a service's tags from servers(consul agent role server)
             Default is set to False.
             This option is only for >=v0.6.0 version on both agent and
             servers.

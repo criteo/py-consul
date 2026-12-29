@@ -65,7 +65,7 @@ class Catalog:
                 "ServiceID": "redis1"
             }
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *token* is an optional `ACL token`_ to apply to this request.
@@ -175,7 +175,7 @@ class Catalog:
         order based on the estimated round trip time from that node
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
 
         *token* is an optional `ACL token`_ to apply to this request.
@@ -244,7 +244,7 @@ class Catalog:
         specified. the wait time by default is 5 minutes.
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
 
         *token* is an optional `ACL token`_ to apply to this request.
@@ -310,10 +310,10 @@ class Catalog:
         specified. the wait time by default is 5 minutes.
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
 
-        *dc* is the datacenter of the node and defaults to this agents
+        *dc* is the datacenter of the node and defaults to this agent's
         datacenter.
 
         *token* is an optional `ACL token`_ to apply to this request.
@@ -424,7 +424,7 @@ class Catalog:
         order based on the estimated round trip time from that node
 
         *consistency* can be either 'default', 'consistent' or 'stale'. if
-        not specified *consistency* will the consistency level this client
+        not specified *consistency* will be the consistency level this client
         was configured with.
 
         *token* is an optional `ACL token`_ to apply to this request.
@@ -475,7 +475,7 @@ class Catalog:
 
         *gateway* is the name of the gateway to list services for.
 
-        *dc* is the datacenter of the gateway and defaults to this agents
+        *dc* is the datacenter of the gateway and defaults to this agent's
         datacenter.
 
         *token* is an optional `ACL token`_ to apply to this request.

@@ -61,7 +61,7 @@ class KV:
                 "Session": "adf4238a-882b-9ddc-4a9d-5b6758e4159e"
             }
 
-        Note, if the requested key does not exists *(index, None)* is
+        Note, if the requested key does not exist *(index, None)* is
         returned. It's then possible to long poll on the index for when the
         key is created.
         """
@@ -121,7 +121,7 @@ class KV:
 
         The optional *cas* parameter is used to turn the PUT into a
         Check-And-Set operation. This is very useful as it allows clients
-        to build more complex syncronization primitives on top. If the
+        to build more complex synchronization primitives on top. If the
         index is 0, then Consul will only put the key if it does not
         already exist. If the index is non-zero, then the key is only set
         if the index matches the ModifyIndex of that key.
@@ -173,7 +173,7 @@ class KV:
         Deletes a single key or if *recurse* is True, all keys sharing a
         prefix.
 
-        *cas* is an optional flag is used to turn the DELETE into a
+        *cas* is an optional flag that is used to turn the DELETE into a
         Check-And-Set operation. This is very useful as a building block
         for more complex synchronization primitives. Unlike PUT, the index
         must be greater than 0 for Consul to take any action: a 0 index
@@ -181,7 +181,7 @@ class KV:
         deleted if the index matches the ModifyIndex of that key.
 
         *token* is an optional `ACL token`_ to apply to this request. If
-        the token's policy is not allowed to delete to this key an
+        the token's policy is not allowed to delete this key, an
         *ACLPermissionDenied* exception will be raised.
 
         *dc* is the optional datacenter that you wish to communicate with.

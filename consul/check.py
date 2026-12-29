@@ -15,7 +15,7 @@ class Check:
     @classmethod
     def script(cls, args, interval, deregister=None) -> dict[str, Any]:
         """
-        Run the script *args* every *interval* (e.g. "10s") to peform health
+        Run the script *args* every *interval* (e.g. "10s") to perform health
         check
         """
         if isinstance(args, (str, bytes)):
@@ -29,11 +29,11 @@ class Check:
     @classmethod
     def http(cls, url, interval, timeout=None, deregister=None, header=None) -> dict[str, Any]:
         """
-        Peform a HTTP GET against *url* every *interval* (e.g. "10s") to peform
+        Perform a HTTP GET against *url* every *interval* (e.g. "10s") to perform
         health check with an optional *timeout* and optional *deregister* after
         which a failing service will be automatically deregistered. Optional
         parameter *header* specifies headers sent in HTTP request. *header*
-        paramater is in form of map of lists of strings,
+        parameter is in form of map of lists of strings,
         e.g. {"x-foo": ["bar", "baz"]}.
         """
         ret = {"http": url, "interval": interval}

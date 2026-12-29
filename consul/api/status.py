@@ -20,6 +20,6 @@ class Status:
     def peers(self):
         """
         This endpoint retrieves the Raft peers for the datacenter in which
-        the the agent is running.
+        the agent is running.
         """
         return self.agent.http.get(CB.json(), "/v1/status/peers")
