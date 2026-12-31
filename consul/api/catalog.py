@@ -70,7 +70,7 @@ class Catalog:
 
         *token* is an optional `ACL token`_ to apply to this request.
 
-        *node_meta* is an optional meta data used for filtering, a
+        *node_meta* is an optional meta data stored with the node, a
         dictionary formatted as {k1:v1, k2:v2}.
 
         *skip_node_update* is an optional boolean which, if set to True,
@@ -96,11 +96,9 @@ class Catalog:
             data["check"] = check
         token = token or self.agent.token
         if token:
-            data["WriteRequest"] = {"Token": token}
             params.append(("token", token))
         if node_meta:
-            for nodemeta_name, nodemeta_value in node_meta.items():
-                params.append(("node-meta", f"{nodemeta_name}:{nodemeta_value}"))
+            data["NodeMeta"] = {name: str(value) for name, value in node_meta.items()}
         if skip_node_update is not None:
             data["SkipNodeUpdate"] = skip_node_update
         if tagged_addresses:
@@ -136,9 +134,6 @@ class Catalog:
             data["serviceid"] = service_id
         if check_id:
             data["checkid"] = check_id
-        token = token or self.agent.token
-        if token:
-            data["WriteRequest"] = {"Token": token}
         headers = self.agent.prepare_headers(token)
         return self.agent.http.put(CB.boolean(), "/v1/catalog/deregister", headers=headers, data=json.dumps(data))
 

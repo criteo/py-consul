@@ -104,6 +104,30 @@ class TestCatalog:
 
         assert c.catalog.deregister("n-tagged") is True
 
+    def test_catalog_register_node_meta(self, consul_obj) -> None:
+        c, _consul_version = consul_obj
+
+        assert c.catalog.register("n1", "10.1.10.11", node_meta={"rack": "r1", "slot": 2}) is True
+        _index, node = c.catalog.node("n1")
+        assert node["Node"]["Meta"] == {"rack": "r1", "slot": "2"}
+
+        _index, nodes = c.catalog.nodes(node_meta={"rack": "r1"})
+        assert [n["Node"] for n in nodes] == ["n1"]
+
+    def test_catalog_register_deregister_token(self, acl_consul) -> None:
+        c, master_token, _consul_version = acl_consul
+
+        # token given on the call
+        assert c.catalog.register("n1", "10.1.10.11", token=master_token) is True
+        assert c.catalog.deregister("n1", token=master_token) is True
+
+        # token set on the client
+        c.token = master_token
+        assert c.catalog.register("n1", "10.1.10.11", service={"service": "s1"}) is True
+        assert c.catalog.deregister("n1", service_id="s1") is True
+        _index, node = c.catalog.node("n1")
+        assert node["Services"] == {}
+
     def test_catalog_filter(self, consul_obj) -> None:
         c, _consul_version = consul_obj
 
